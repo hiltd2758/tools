@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorite Tools</title>
+    <style>
+        :root {
+            --primary: #585065;
+            --primary-content: #d9d6de;
+            --primary-dark: #3f3949;
+            --primary-light: #716781;
+            --secondary: #655053;
+            --secondary-content: #ded6d7;
+            --secondary-dark: #49393c;
+            --secondary-light: #81676a;
+            --background: #efeff1;
+            --foreground: #fbfbfb;
+            --border: #dfdde2;
+            --copy: #262329;
+            --copy-light: #645e6e;
+            --success: #506550;
+            --warning: #656550;
+            --success-content: #d6ded6;
+            --warning-content: #deded6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Display', system-ui, sans-serif;
+            background: var(--background);
+            min-height: 100vh;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            height: 100vh;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+        }
+
+        .tool-card {
+            padding: 32px;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::after {
+            content: attr(data-index);
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            font-size: 0.75rem;
+            opacity: 0.3;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .tool-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .tool-description {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            font-weight: 400;
+            opacity: 0.85;
+        }
+
+        .div1 {
+            grid-area: 1 / 1 / 4 / 3;
+            background: var(--primary);
+            color: var(--primary-content);
+        }
+
+        .div1 .tool-title {
+            font-size: 2rem;
+        }
+
+        .div2 {
+            grid-area: 1 / 3 / 3 / 5;
+            background: var(--foreground);
+            color: var(--copy);
+        }
+
+        .div2 .tool-description {
+            color: var(--copy-light);
+        }
+
+        .div3 {
+            grid-area: 1 / 5 / 4 / 6;
+            background: var(--secondary);
+            color: var(--secondary-content);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        .div3 .tool-title {
+            margin-bottom: 16px;
+        }
+
+        .div4 {
+            grid-area: 3 / 3 / 6 / 4;
+            background: var(--warning);
+            color: var(--warning-content);
+        }
+
+        .div5 {
+            grid-area: 3 / 4 / 5 / 6;
+            background: var(--background);
+            color: var(--copy);
+        }
+
+        .div5 .tool-description {
+            color: var(--copy-light);
+        }
+
+        .div6 {
+            grid-area: 4 / 1 / 6 / 2;
+            background: var(--secondary-light);
+            color: var(--secondary-content);
+        }
+
+        .div7 {
+            grid-area: 4 / 2 / 6 / 3;
+            background: var(--foreground);
+            color: var(--copy);
+        }
+
+        .div7 .tool-description {
+            color: var(--copy-light);
+        }
+
+        .div8 {
+            grid-area: 5 / 4 / 6 / 6;
+            background: var(--success);
+            color: var(--success-content);
+        }
+
+        .div9 {
+            grid-area: 5 / 3 / 6 / 4;
+            background: var(--primary-dark);
+            color: var(--primary-content);
+        }
+
+        @media (max-width: 1024px) {
+            body {
+                overflow: auto;
+            }
+
+            .container {
+                height: auto;
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+            }
+
+            .tool-card {
+                grid-column: span 1 !important;
+                grid-row: span 1 !important;
+                min-height: 250px;
+                writing-mode: horizontal-tb !important;
+                text-orientation: mixed !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="https://cssgrid-generator.netlify.app/" target="_blank" class="tool-card div1" data-index="01">
+            <div class="tool-title">CSS Grid Generator</div>
+            <div class="tool-description">Tạo CSS Grid layout với giao diện drag & drop trực quan, xuất code ngay lập
+                tức</div>
+        </a>
+
+        <a href="https://animista.net/" target="_blank" class="tool-card div2" data-index="02">
+            <div class="tool-title">Animista</div>
+            <div class="tool-description">Thư viện CSS animations on-demand, tùy chỉnh và tải xuống ngay</div>
+        </a>
+
+        <a href="https://freefrontend.com/html-resume-templates/" target="_blank" class="tool-card div3"
+            data-index="03">
+            <div class="tool-title">HTML Resume Templates</div>
+            <div class="tool-description"> code và demo</div>
+        </a>
+
+        <a href="https://neumorphism.io/" target="_blank" class="tool-card div4" data-index="04">
+            <div class="tool-title">Neumorphism Generator</div>
+            <div class="tool-description">CSS shadow generator cho phong cách neumorphism hiện đại</div>
+        </a>
+
+        <a href="https://copy-paste-css.com/" target="_blank" class="tool-card div5" data-index="05">
+            <div class="tool-title">Copy & Paste CSS</div>
+            <div class="tool-description">Thiết kế buttons với CSS, copy code và sử dụng ngay</div>
+        </a>
+
+        <a href="https://cssbuttons.io/" target="_blank" class="tool-card div6" data-index="06">
+            <div class="tool-title">CSS Buttons</div>
+            <div class="tool-description">Collection các buttons CSS hiện đại với hiệu ứng đẹp</div>
+        </a>
+
+        <a href="https://tw-elements.com/docs/standard/components/buttons/" target="_blank" class="tool-card div7"
+            data-index="07">
+            <div class="tool-title">1914 Buttons</div>
+            <div class="tool-description">Bộ sưu tập 1914+ buttons CSS & Tailwind đa dạng</div>
+        </a>
+
+        <a href="https://loading.io/" target="_blank" class="tool-card div8" data-index="08">
+            <div class="tool-title">Loading.io</div>
+            <div class="tool-description">Tạo loading icons SVG, GIF, PNG với nhiều hiệu ứng</div>
+        </a>
+
+        <a href="https://tobiasahlin.com/spinkit/" target="_blank" class="tool-card div9" data-index="09">
+            <div class="tool-title">SpinKit</div>
+            <div class="tool-description">Bộ sưu tập CSS loading spinners đẹp mắt và nhẹ nhàng</div>
+        </a>
+    </div>
+</body>
+
+</html>
